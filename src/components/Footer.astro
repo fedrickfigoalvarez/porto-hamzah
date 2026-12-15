@@ -1,0 +1,89 @@
+---
+import { navLinks } from '../data/nav.js';
+import { profile } from '../data/profile.js';
+import { emailHref, socialLinks, whatsappHref } from '../utils/contact-links.js';
+
+const year = new Date().getFullYear();
+
+const socialItems = [
+	...socialLinks,
+	...(whatsappHref ? [{ label: 'WhatsApp', href: whatsappHref }] : []),
+];
+---
+
+<footer class="border-t border-line bg-background">
+	<div class="container-page py-12 sm:py-16">
+		<div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 lg:grid-cols-4 lg:gap-12">
+			<div class="col-span-2 lg:col-span-1">
+				<a
+					href="#home"
+					class="inline-flex rounded text-base font-semibold tracking-tight text-ink transition-colors hover:text-link"
+				>
+					{profile.name}
+					<span class="text-accent">.</span>
+				</a>
+				<p class="mt-3 max-w-xs text-pretty text-sm leading-relaxed text-muted">
+					{profile.tagline}
+				</p>
+			</div>
+
+			<nav aria-label="Navigasi footer">
+				<h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Navigasi</h2>
+				<ul class="mt-2 flex flex-col">
+					{navLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class="inline-flex min-h-11 items-center text-sm text-ink transition-colors hover:text-link"
+							>
+								{link.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			<div>
+				<h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Terhubung</h2>
+				<ul class="mt-2 flex flex-col">
+					<li>
+						<a
+							href={emailHref}
+							class="inline-flex min-h-11 items-center text-sm text-ink transition-colors hover:text-link"
+						>
+							Email
+						</a>
+					</li>
+					{socialItems.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex min-h-11 items-center text-sm text-ink transition-colors hover:text-link"
+							>
+								{link.label}
+								<span class="sr-only">(tab baru)</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			{profile.location && (
+				<div class="col-span-2 lg:col-span-1">
+					<h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Berbasis di</h2>
+					<p class="mt-4 max-w-60 text-pretty text-sm leading-relaxed text-ink">
+						{profile.location}
+					</p>
+				</div>
+			)}
+		</div>
+
+		<div class="mt-10 border-t border-line pt-6 sm:mt-12">
+			<p class="text-center text-sm text-muted">
+				© {year} {profile.name}. Hak cipta dilindungi.
+			</p>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,43 @@
+<button
+	type="button"
+	data-theme-toggle
+	class="inline-flex size-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-surface"
+	aria-label="Aktifkan mode gelap"
+	aria-pressed="false"
+>
+	<svg
+		data-theme-icon="sun"
+		class="size-5"
+		xmlns="http://www.w3.org/2000/svg"
+		fill="none"
+		viewBox="0 0 24 24"
+		stroke="currentColor"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<circle cx="12" cy="12" r="4"></circle>
+		<path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+	</svg>
+	<svg
+		data-theme-icon="moon"
+		class="hidden size-5"
+		xmlns="http://www.w3.org/2000/svg"
+		fill="none"
+		viewBox="0 0 24 24"
+		stroke="currentColor"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+	</svg>
+</button>
+
+<script>
+	import { initThemeToggle } from '../scripts/theme-toggle.js';
+
+	initThemeToggle();
+</script>

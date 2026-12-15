@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile.js';
+import { DARK_CLASS, THEME_COLORS, THEME_STORAGE_KEY } from '../data/theme.js';
+
+const {
+	title = `${profile.name} — Fotografer, Videografer & Editor Video`,
+	description = 'Portfolio fotografi dan video: potret, acara, lanskap, serta karya videografi dan editing video.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content={THEME_COLORS.light} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/jpeg" href="/profile-hamzah.jpeg" />
+		<style is:inline>
+			@media (prefers-reduced-motion: no-preference) {
+				.reveal-init [data-reveal]:not([data-revealed]) {
+					opacity: 0;
+					transform: translateY(16px);
+				}
+			}
+		</style>
+		<script
+			define:vars={{
+				storageKey: THEME_STORAGE_KEY,
+				darkClass: DARK_CLASS,
+				lightColor: THEME_COLORS.light,
+				darkColor: THEME_COLORS.dark,
+			}}
+		>
+			// Bootstrap tema sebelum paint pertama agar tidak ada kedipan.
+			// Nilai berasal dari src/data/theme.js; logika runtime ada di src/scripts/theme.js.
+			(() => {
+				const root = document.documentElement;
+				let stored = null;
+				try {
+					stored = localStorage.getItem(storageKey);
+				} catch {
+					stored = null;
+				}
+				const isDark =
+					stored === 'dark' ||
+					(stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+				root.classList.toggle(darkClass, isDark);
+				root.style.colorScheme = isDark ? 'dark' : 'light';
+				document
+					.querySelector('meta[name="theme-color"]')
+					?.setAttribute('content', isDark ? darkColor : lightColor);
+			})();
+		</script>
+		<script is:inline>
+			// Sembunyikan target reveal sebelum paint pertama agar tidak berkedip.
+			// Bila skrip reveal gagal jalan, watchdog membuka paksaan tampilan.
+			(() => {
+				const root = document.documentElement;
+				root.classList.add('reveal-init');
+				setTimeout(() => {
+					if (!root.dataset.revealReady) root.classList.remove('reveal-init');
+				}, 4000);
+			})();
+		</script>
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+		<script>
+			import '../scripts/reveal.js';
+		</script>
+	</body>
+</html>

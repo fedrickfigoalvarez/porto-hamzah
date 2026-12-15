@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { resolveVideoLink } from '../utils/video-link.js';
+
+const { project } = Astro.props;
+
+// Kebijakan platform (YouTube/Drive) ada di utils; komponen tinggal merender hasilnya.
+const videoLink = resolveVideoLink(project.videoUrl);
+const platform = videoLink?.platform;
+const Tag = videoLink ? 'a' : 'article';
+
+const linkAttributes = videoLink
+	? { href: videoLink.href, target: '_blank', rel: 'noopener noreferrer' }
+	: {};
+
+// SVG placeholder tidak diproses image service, jadi srcset hanya untuk raster.
+const responsiveProps =
+	project.cover.format === 'svg'
+		? {}
+		: {
+				widths: [480, 800, 1200],
+				sizes: '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw',
+			};
+---
+
+<Tag
+	class:list={[
+		'group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface',
+		videoLink ? 'transition-colors hover:border-link/40' : '',
+	]}
+	{...linkAttributes}
+>
+	<div class="relative aspect-video overflow-hidden bg-background">
+		<Image
+			src={project.cover}
+			alt={project.alt}
+			loading="lazy"
+			class:list={[
+				'h-full w-full object-cover',
+				videoLink
+					? 'motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]'
+					: '',
+			]}
+			{...responsiveProps}
+		/>
+
+		<span class="absolute left-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-ink backdrop-blur">
+			Video
+		</span>
+
+		{videoLink && (
+			<span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+				<span class="flex size-14 items-center justify-center rounded-full bg-background/90 text-ink shadow-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105">
+					<svg
+						class="ml-0.5 size-6"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+					>
+						<path d="M8 5v14l11-7Z" />
+					</svg>
+				</span>
+			</span>
+		)}
+	</div>
+
+	<div class="flex flex-1 flex-col p-5">
+		<p class="text-sm text-muted">
+			{project.category} · {project.year}
+		</p>
+		<h4
+			class="mt-2 line-clamp-2 wrap-break-word text-lg font-semibold leading-7 tracking-tight text-ink sm:min-h-14"
+			title={project.title}
+		>
+			{project.title}
+		</h4>
+		<p class="mt-2 line-clamp-2 text-pretty text-sm leading-relaxed text-muted sm:min-h-11.5">
+			{project.description}
+		</p>
+
+		<div class="mt-auto pt-4 text-sm font-semibold">
+			{videoLink ? (
+				<span class="inline-flex items-center gap-1.5 text-link">
+					Tonton di {platform}
+					<span class="sr-only">(tab baru)</span>
+					<Icon name="ArrowUpRight" class="size-4" />
+				</span>
+			) : (
+				<span class="inline-flex items-center gap-1.5 text-muted">Segera hadir</span>
+			)}
+		</div>
+	</div>
+</Tag>

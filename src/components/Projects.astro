@@ -1,0 +1,63 @@
+---
+import PhotoTile from './PhotoTile.astro';
+import SectionHeader from './SectionHeader.astro';
+import VideoCard from './VideoCard.astro';
+import { projects } from '../data/projects.js';
+
+const photos = projects.filter((project) => project.type === 'photo');
+const videos = projects.filter((project) => project.type === 'video');
+---
+
+<section id="projects" aria-labelledby="projects-heading" class="py-20 sm:py-24">
+	<div class="container-page">
+		<div class="max-w-2xl" data-reveal>
+			<SectionHeader
+				id="projects-heading"
+				title="Karya Pilihan"
+				description="Sebagian foto dan video yang saya kerjakan, dari potret dan acara hingga show reel dan dokumentasi."
+			/>
+		</div>
+
+		<div class="mt-10 space-y-12 sm:mt-12 sm:space-y-16">
+			{photos.length > 0 && (
+				<div data-reveal>
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+						<h3 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">Fotografi</h3>
+						<p class="text-sm text-muted">{photos.length} karya</p>
+					</div>
+
+					<div class="mt-5 columns-2 gap-3 sm:gap-4 lg:columns-3">
+						{photos.map((project) => (
+							<PhotoTile project={project} />
+						))}
+					</div>
+				</div>
+			)}
+
+			{videos.length > 0 && (
+				<div data-reveal>
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+						<h3 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">Video</h3>
+						<p class="text-sm text-muted">{videos.length} karya</p>
+					</div>
+
+					<ul class="mt-5 flex flex-wrap justify-center gap-5" role="list">
+						{videos.map((project) => (
+							<li class="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
+								<VideoCard project={project} />
+							</li>
+						))}
+					</ul>
+
+					<p class="mt-8 text-center text-sm text-muted">
+						Masih ada karya video lain —{' '}
+						<a href="#contact" class="font-semibold text-link underline-offset-4 hover:underline">
+							hubungi saya
+						</a>{' '}
+						untuk melihatnya.
+					</p>
+				</div>
+			)}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import profileImage from '../assets/images/profile-hamzah.jpeg';
+import { profile } from '../data/profile.js';
+---
+
+<section
+	id="home"
+	aria-labelledby="hero-heading"
+	class="flex min-h-[calc(100svh-4rem)] items-center py-20 sm:py-28"
+>
+	<div class="container-page">
+		<div class="flex flex-col-reverse gap-10 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
+			<div class="max-w-2xl text-center sm:text-left" data-reveal>
+				<p class="text-sm font-medium uppercase tracking-widest text-muted">Halo, saya</p>
+
+				<h1
+					id="hero-heading"
+					class="mt-3 text-balance wrap-break-word text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl"
+				>
+					{profile.name}
+					<span class="text-accent">.</span>
+				</h1>
+
+				<p class="mt-4 text-lg font-medium text-ink sm:text-xl">{profile.role}</p>
+
+				<p class="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
+					{profile.description}
+				</p>
+
+				<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+					<a
+						href="#projects"
+						class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-strong motion-safe:hover:scale-105 transition-all"
+					>
+						Lihat Karya
+						<Icon name="ArrowRight" class="size-4" />
+					</a>
+
+					<a
+						href="#contact"
+						class="inline-flex items-center justify-center rounded-lg border border-line bg-background px-6 py-3 text-sm font-semibold text-ink hover:bg-accent hover:text-white transition-all"
+					>
+						Hubungi Saya
+					</a>
+				</div>
+			</div>
+
+			<div class="af shrink-0 self-center">
+				<div class="size-50 overflow-hidden rounded-full border border-line bg-surface sm:size-56 lg:size-80">
+					<Image
+						src={profileImage}
+						alt={`Foto profil ${profile.name}`}
+						width={472}
+						priority
+						class="af-photo size-full object-cover object-[50%_80%]"
+					/>
+				</div>
+				<span class="af-corner af-tl" aria-hidden="true"></span>
+				<span class="af-corner af-tr" aria-hidden="true"></span>
+				<span class="af-corner af-bl" aria-hidden="true"></span>
+				<span class="af-corner af-br" aria-hidden="true"></span>
+			</div>
+		</div>
+	</div>
+</section>

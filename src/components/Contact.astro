@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { contact } from '../data/contact.js';
+import { emailHref, socialLinks, whatsappHref } from '../utils/contact-links.js';
+
+const itemClass = 'flex-1 sm:flex-none';
+const buttonClass =
+	'inline-flex h-full min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border px-1.5 py-3 text-xs font-semibold transition-colors sm:gap-2 sm:px-6 sm:text-sm';
+const primaryClass = 'border-transparent bg-primary text-white hover:bg-primary-strong';
+const outlineClass = 'border-line bg-background text-ink hover:bg-accent hover:text-white';
+---
+
+<section id="contact" aria-labelledby="contact-heading" class="bg-surface py-20 sm:py-24">
+	<div class="container-page" data-reveal>
+		<div class="mx-auto max-w-2xl">
+			<SectionHeader
+				id="contact-heading"
+				title="Hubungi Saya"
+				description="Punya rencana foto atau video, atau ingin berdiskusi soal editing? Kirim pesan dan ceritakan kebutuhan Anda."
+				align="center"
+			/>
+		</div>
+
+		<ul class="mt-8 flex justify-center gap-2 sm:gap-3" aria-label="Kontak dan media sosial">
+			<li class={itemClass}>
+				<a href={emailHref} class:list={[buttonClass, primaryClass]}>
+					<Icon name="Email" class="size-4 shrink-0" />
+					<span class="sm:hidden">Email</span>
+					<span class="hidden sm:inline">{contact.email}</span>
+				</a>
+			</li>
+
+			{whatsappHref && (
+				<li class={itemClass}>
+					<a
+						href={whatsappHref}
+						target="_blank"
+						rel="noopener noreferrer"
+						class:list={[buttonClass, outlineClass]}
+					>
+						<Icon name="WhatsApp" class="size-4 shrink-0" />
+						WhatsApp
+						<span class="sr-only">(tab baru)</span>
+					</a>
+				</li>
+			)}
+
+			{socialLinks.map((link) => (
+				<li class={itemClass}>
+					<a
+						href={link.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						class:list={[buttonClass, outlineClass]}
+					>
+						{link.label}
+						<span class="sr-only">(tab baru)</span>
+						<Icon name="ArrowUpRight" class="size-3.5 shrink-0" />
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

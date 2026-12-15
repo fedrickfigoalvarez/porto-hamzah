@@ -1,0 +1,11 @@
+# Artefak build & dependency
+dist
+node_modules
+.astro
+
+# Lockfile dikelola pnpm
+pnpm-lock.yaml
+
+# Dokumentasi naratif tidak ikut diformat agar tabel dan prosa tetap seperti ditulis
+docs
+README.md

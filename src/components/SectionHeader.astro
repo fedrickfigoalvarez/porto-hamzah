@@ -1,0 +1,19 @@
+---
+/**
+ * Header standar section: judul, garis accent, dan deskripsi opsional.
+ * Tata letak (lebar, center) diserahkan ke `class` dari pemanggil.
+ */
+const { id, title, description, align = 'left', class: className } = Astro.props;
+const isCenter = align === 'center';
+---
+
+<div class:list={[className, isCenter && 'text-center']}>
+	<h2 id={id} class="text-balance text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+		{title}
+	</h2>
+	<div
+		class:list={['mt-4 h-1 w-12 rounded-full bg-accent', isCenter && 'mx-auto']}
+		aria-hidden="true"
+	></div>
+	{description && <p class="mt-5 text-pretty text-base text-muted sm:text-lg">{description}</p>}
+</div>

@@ -1,0 +1,24 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+const paragraphs = [
+	'Saya bermain di dunia foto dan video—mulai dari memotret, merekam, sampai merangkainya di ruang editing jadi cerita yang utuh. Buat saya, bagian paling seru adalah menyulap momen sederhana jadi visual yang rapi dan terasa personal.',
+	'Cara kerja saya simpel: pahami dulu ceritanya, siapkan proses ambil gambar dengan matang, lalu poles detailnya saat editing. Belakangan ini, saya banyak menggarap proyek potret, liputan acara, lanskap, sampai video pendek dan dokumentasi.',
+];
+---
+
+<section id="about" aria-labelledby="about-heading" class="py-20 sm:py-24">
+	<div class="container-page" data-reveal>
+		<div class="grid gap-6 lg:grid-cols-3 lg:gap-12">
+			<div>
+				<SectionHeader id="about-heading" title="Tentang Saya" />
+			</div>
+
+			<div class="max-w-prose space-y-5 text-pretty text-base leading-relaxed text-muted sm:text-lg lg:col-span-2">
+				{paragraphs.map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+			</div>
+		</div>
+	</div>
+</section>
