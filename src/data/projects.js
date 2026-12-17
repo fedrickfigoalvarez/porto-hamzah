@@ -3,6 +3,7 @@ import foto2 from '../assets/images/foto-2.jpeg';
 import foto3 from '../assets/images/foto-3.jpeg';
 import foto4 from '../assets/images/foto-4.jpeg';
 import foto5 from '../assets/images/foto-5.jpeg';
+import foto6 from '../assets/images/foto-6.jpeg';
 import cover1 from '../assets/thumbnail/thumbnail-1.jpg';
 import cover2 from '../assets/thumbnail/thumbnail-2.jpg';
 import cover3 from '../assets/thumbnail/thumbnail-3.jpg';
@@ -14,7 +15,7 @@ export const projects = [
 	{
 		title: 'Di Balik Layar',
 		type: 'photo',
-		category: 'Behind the Scene',
+		category: 'Behind the Scenes',
 		year: '2024',
 		description: 'Kamera di gimbal bersiap merekam narasumber, diambil dari sudut pandang kru.',
 		cover: foto1,
@@ -33,7 +34,7 @@ export const projects = [
 	{
 		title: 'Saat Rekaman Berjalan',
 		type: 'photo',
-		category: 'Behind the Scene',
+		category: 'Behind the Scenes',
 		year: '2024',
 		description:
 			'Pantauan layar kamera saat merekam rapat; frame dan eksposur dijaga tetap konsisten.',
@@ -55,19 +56,19 @@ export const projects = [
 		type: 'photo',
 		category: 'Portrait',
 		year: '2024',
-		description: 'Momen spontan tanpa pose, diambil saat subjek tidak menyadari kamera',
+		description: 'Momen spontan tanpa pose, diambil saat subjek tidak menyadari kamera.',
 		cover: foto5,
 		alt: 'Pria berkacamata duduk dengan tangan terlipat di depan dinding berlambang HUKUM.',
 	},
 	{
 		title: 'Persiapan Take',
 		type: 'photo',
-		category: 'Behind the Scene',
+		category: 'Behind the Scenes',
 		year: '2024',
 		description:
-			'Momen standby saat kamera dan rig sudah terpasang di posisi, menunggu arahan sebelum perekaman wawancara berlangsung.',
-		cover: foto1,
-		alt: 'Kamera di atas gimbal menghadap narasumber di ruang rapat sebelum sesi perekaman dimulai',
+			'Detail kamera dan gimbal di meja rapat, disiapkan sebelum perekaman wawancara dimulai.',
+		cover: foto6,
+		alt: 'Close-up kamera mirrorless di atas gimbal dengan layar monitor menyala di ruang rapat.',
 	},
 
 	// Video
@@ -115,7 +116,7 @@ export const projects = [
 	},
 	{
 		title:
-			'Lomba Debat Mahasiswa Fakultas Hukum Dalam Rangka Hari Bhayangkara ke-78 Zona Barat, Zona Tengah, dan Zona Timur  ',
+			'Lomba Debat Mahasiswa Fakultas Hukum Dalam Rangka Hari Bhayangkara ke-78 Zona Barat, Zona Tengah, dan Zona Timur',
 		type: 'video',
 		category: 'Editing',
 		year: '2024',

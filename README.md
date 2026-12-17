@@ -12,7 +12,7 @@ Drive. Situs bersifat statis: tanpa backend, database, atau CMS.
 | Styling | Tailwind CSS 4 via `@tailwindcss/vite` |
 | Bahasa | JavaScript (tanpa TypeScript di source) |
 | Gambar | Komponen `<Image>` dari `astro:assets` |
-| Animasi | `motion` (vanilla), hanya untuk reveal saat scroll |
+| Animasi | IntersectionObserver + CSS transition (tanpa library animasi) |
 | Konten | Data lokal di `src/data` |
 | Kualitas kode | Prettier (+ `prettier-plugin-astro`) & `astro check` |
 
@@ -42,7 +42,13 @@ pnpm format     # rapikan format dengan Prettier
 astro-note/
 ├── docs/                       # prd.md, tasks.md, design-ui.md
 ├── public/
-│   └── profile-hamzah.jpeg     # favicon
+│   ├── favicon.ico             # favicon 32px
+│   ├── favicon-*.png           # favicon 16px & 32px
+│   ├── apple-touch-icon.png    # ikon iOS 180px
+│   ├── android-chrome-*.png    # ikon manifest 192px & 512px
+│   ├── og-image.jpg            # kartu share 1200x630
+│   ├── icons/                  # ikon skill lokal
+│   └── site.webmanifest        # manifest PWA
 ├── src/
 │   ├── assets/
 │   │   ├── images/             # foto profil & cover karya foto
@@ -71,9 +77,11 @@ astro-note/
 │   ├── layouts/
 │   │   └── BaseLayout.astro
 │   ├── pages/
-│   │   └── index.astro
+│   │   ├── index.astro
+│   │   ├── 404.astro            # halaman 404 kustom
+│   │   └── robots.txt.js        # robots + URL sitemap
 │   ├── scripts/                # perilaku client-side
-│   │   ├── reveal.js
+│   │   ├── reveal.js           # reveal scroll tanpa library
 │   │   ├── theme.js
 │   │   ├── theme-toggle.js
 │   │   └── mobile-menu.js
@@ -112,14 +120,14 @@ section masih ditulis langsung di komponen terkait.
 - `src/data/profile.js` — nama, role, deskripsi, tagline, dan lokasi.
 - `src/data/nav.js` — item navigasi.
 - `src/data/skills.js` — grup skill (Fotografi, Video, Tools).
-- `src/data/skill-icons.js` — peta nama skill ke ikon Iconify.
+- `src/data/skill-icons.js` — peta nama skill ke ikon lokal di `public/icons/`.
 - `src/data/projects.js` — 6 karya foto dan 5 karya video.
 - `src/data/contact.js` — email, WhatsApp, Instagram, dan YouTube.
 
 Catatan karya:
 
-- Karya foto memakai cover dari `src/assets/images/`.
-- Slot foto ke-6 (`Persiapan Take`) memakai ulang `foto-1.jpeg`; tidak ada berkas `foto-6` terpisah.
+- Karya foto memakai cover dari `src/assets/images/`; slot ke-6 (`Persiapan Take`) memakai
+  `foto-6.jpeg`, crop detail rig kamera dari sesi yang sama.
 - Karya video hanya menampilkan thumbnail 16:9 dan membuka YouTube atau Google Drive di tab baru
   (tanpa iframe).
 - Tautan video divalidasi di `src/utils/video-link.js`. `videoUrl` yang kosong atau tidak dikenali

@@ -10,7 +10,7 @@ const toItem = (name: string) => {
 	return {
 		name,
 		mono: match?.mono ?? false,
-		src: match ? `https://api.iconify.design/${match.icon}.svg` : undefined,
+		src: match?.icon,
 	};
 };
 
@@ -58,11 +58,19 @@ const rows = buildMarqueeRows(groups).map((row, index) => ({
 										class="flex shrink-0 items-center gap-2.5 whitespace-nowrap border-r border-line px-6 py-4 text-sm font-medium text-ink"
 									>
 										{item.src && !item.mono && (
-											<img src={item.src} alt="" class="size-5 object-contain" />
+											<img
+												src={item.src}
+												alt=""
+												width="20"
+												height="20"
+												loading="lazy"
+												decoding="async"
+												class="size-5 shrink-0 object-contain"
+											/>
 										)}
 										{item.src && item.mono && (
 											<span
-												class="icon-mono size-5"
+												class="icon-mono size-5 shrink-0"
 												style={`--icon: url(${item.src})`}
 												aria-hidden="true"
 											/>

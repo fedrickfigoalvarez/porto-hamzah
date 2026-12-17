@@ -12,7 +12,7 @@ import { profile } from '../data/profile.js';
 >
 	<div class="container-page">
 		<div class="flex flex-col-reverse gap-10 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
-			<div class="max-w-2xl text-center sm:text-left" data-reveal>
+			<div class="hero-intro max-w-2xl text-center sm:text-left">
 				<p class="text-sm font-medium uppercase tracking-widest text-muted">Halo, saya</p>
 
 				<h1
@@ -40,7 +40,7 @@ import { profile } from '../data/profile.js';
 
 					<a
 						href="#contact"
-						class="inline-flex items-center justify-center rounded-lg border border-line bg-background px-6 py-3 text-sm font-semibold text-ink hover:bg-accent hover:text-white transition-all"
+						class="inline-flex items-center justify-center rounded-lg border border-line bg-background px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-link/40 hover:bg-surface hover:text-link"
 					>
 						Hubungi Saya
 					</a>
@@ -53,6 +53,8 @@ import { profile } from '../data/profile.js';
 						src={profileImage}
 						alt={`Foto profil ${profile.name}`}
 						width={472}
+						widths={[320, 472, 640, 960]}
+						sizes="(min-width: 1024px) 320px, (min-width: 640px) 224px, 200px"
 						priority
 						class="af-photo size-full object-cover object-[50%_80%]"
 					/>

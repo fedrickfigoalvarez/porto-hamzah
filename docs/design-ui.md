@@ -89,7 +89,7 @@ Skala awal:
 
 ### Skills
 - Dua baris marquee selebar layar dengan border tipis atas/bawah; baris kedua bergerak berlawanan arah.
-- Tiap item berupa label berikon (Fotografi, Video, Tools), dipisah border kanan; bukan card.
+- Tiap item berupa label skill berikon, dipisah border kanan; bukan card.
 - Baris dibentuk per kategori, jadi satu kategori tidak pernah terpecah ke baris lain.
 - Marquee berhenti saat hover. Saat `prefers-reduced-motion`, animasi mati, duplikat disembunyikan, dan item wrap.
 - Hindari progress bar atau persentase yang mengesankan pengukuran palsu.
@@ -140,11 +140,11 @@ Skala awal:
 ## 8. Motion dan Interaction
 
 - Animasi bersifat **penguat**, bukan pertunjukan.
-- Library: `motion` (vanilla JS, tanpa React), hanya untuk reveal saat load dan scroll.
+- Library: tanpa library animasi; gunakan IntersectionObserver + CSS transition untuk reveal saat scroll.
 - Efek reveal: `opacity` 0→1 + `translateY` ±16px, durasi ±400–500ms, easing keluar.
-- Elemen yang sudah terlihat saat halaman dibuka dianimasikan langsung dengan stagger ±80ms; elemen di bawah lipatan dipicu saat ±20% masuk viewport. **Sekali jalan** per elemen.
-- Teks hero boleh fade-in saat load, tetapi **foto profil hero tidak dianimasikan** karena elemen LCP.
-- State awal reveal diterapkan lewat CSS yang dipicu kelas `reveal-init` dari skrip inline di `<head>`; watchdog 4 detik membuka paksaan tampilan bila skrip reveal gagal, sehingga konten tetap terbaca tanpa JavaScript.
+- Elemen yang sudah terlihat saat halaman dibuka tidak disembunyikan; elemen di bawah lipatan dipicu saat ±20% masuk viewport. **Sekali jalan** per elemen.
+- Teks hero boleh fade-in saat load lewat CSS, tetapi **foto profil hero tidak dianimasikan** karena elemen LCP.
+- Reveal diterapkan lewat kelas yang ditambahkan skrip; tanpa JavaScript seluruh konten tetap tampil penuh (progressive enhancement).
 - Konten tetap tampil penuh jika JavaScript gagal (progressive enhancement).
 - Saat `prefers-reduced-motion: reduce`, animasi dilewati sepenuhnya.
 - Transisi hover/focus tetap singkat (`transition-colors`).
