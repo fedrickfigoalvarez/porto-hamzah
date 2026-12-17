@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { resolveVideoLink } from '../utils/video-link.js';
 
@@ -19,8 +19,9 @@ const responsiveProps =
 	project.cover.format === 'svg'
 		? {}
 		: {
-				widths: [480, 800, 1200],
-				sizes: '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw',
+				widths: [360, 480, 800, 1200],
+				sizes:
+					'(min-width: 1152px) 349px, (min-width: 1024px) calc(33.333vw - 35px), (min-width: 640px) 45vw, 90vw',
 			};
 ---
 
@@ -32,9 +33,12 @@ const responsiveProps =
 	{...linkAttributes}
 >
 	<div class="relative aspect-video overflow-hidden bg-background">
-		<Image
+		<Picture
 			src={project.cover}
 			alt={project.alt}
+			formats={['avif']}
+			fallbackFormat="webp"
+			pictureAttributes={{ class: 'contents' }}
 			loading="lazy"
 			class:list={[
 				'h-full w-full object-cover',
