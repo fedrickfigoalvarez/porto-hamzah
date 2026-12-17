@@ -116,7 +116,7 @@ Satu halaman utama (`/`) dengan section berikut dan anchor ID tetap:
 - **Responsive:** tidak ada horizontal overflow pada mobile; grid projects menjadi satu kolom.
 - **Accessibility:** semantic HTML, urutan heading logis, `alt` deskriptif, focus state jelas di kedua tema, kontras teks memadai, label tombol tema, dan hormati `prefers-reduced-motion`.
 - **Dark mode:** seluruh section terbaca di light dan dark; token warna konsisten; tidak ada flash tema saat halaman dimuat.
-- **SEO:** title, meta description, heading terstruktur, favicon.
+- **SEO:** title, meta description, heading terstruktur, favicon, canonical, Open Graph/Twitter, sitemap, dan `robots.txt`.
 - **Maintainability:** layout, komponen, data, dan script terpisah; konten mudah diedit dari file data.
 
 ## 8. Struktur Folder yang Disarankan

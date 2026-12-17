@@ -72,7 +72,7 @@ Checklist pengerjaan proyek. Kerjakan berurutan dan tandai task setelah benar-be
 - [x] Perbarui `prd.md` ke positioning fotografer · videografer · editor video.
 - [x] Perbarui `design-ui.md` (photo-first, foto profil bulat, kartu foto/video, motion).
 - [x] Tambahkan `profile.js` sebagai satu sumber data identitas.
-- [x] Tambahkan `motion` (vanilla, tanpa React) untuk reveal saat scroll.
+- [x] Tambahkan reveal saat scroll (awalnya memakai `motion`; diganti IntersectionObserver + CSS di Phase 18).
 - [x] Gunakan foto profil sebagai favicon (`public/profile-hamzah.jpeg`).
 - [x] Sediakan placeholder avatar netral di `src/assets/images/`.
 
@@ -165,14 +165,14 @@ Checklist pengerjaan proyek. Kerjakan berurutan dan tandai task setelah benar-be
 
 **Selesai jika:** semua section tampil pada halaman utama tanpa duplikasi markup.
 
-## Phase 9B — Scroll Reveal (Motion)
+## Phase 9B — Scroll Reveal (Motion, digantikan Phase 18)
 
-- [x] Pasang dependency `motion`.
+- [x] Pasang dependency `motion` (dihapus di Phase 18).
 - [x] Buat `src/scripts/reveal.js` dengan `inView` + `animate`.
 - [x] Terapkan `data-reveal` pada section di bawah fold (bukan Hero).
 - [x] Lewati animasi saat `prefers-reduced-motion: reduce`.
 - [x] Jangan sembunyikan elemen yang sudah terlihat saat load.
-- [x] Verifikasi seluruh section tetap terlihat jika JavaScript gagal: kelas `reveal-init` hanya dipasang skrip inline, dan watchdog 4 detik membuka tampilan bila modul reveal gagal.
+- [x] Verifikasi seluruh section tetap terlihat jika JavaScript gagal: kelas `reveal-init` hanya dipasang skrip inline, dan watchdog 4 detik membuka tampilan bila modul reveal gagal. *(digantikan Phase 18: konten tidak disembunyikan sejak awal)*
 - [x] Verifikasi tidak ada layout shift saat reveal berjalan.
 
 **Selesai jika:** reveal halus, sekali jalan, dan tidak mengganggu aksesibilitas.
@@ -224,8 +224,8 @@ Checklist pengerjaan proyek. Kerjakan berurutan dan tandai task setelah benar-be
 - [x] Jalankan `astro build` tanpa error.
 - [x] Tambahkan efek hover halus (zoom ±3%) pada foto di `PhotoTile.astro`; nonaktif saat `prefers-reduced-motion`.
 - [x] Isi 5 URL video asli (YouTube/Google Drive) pada `projects.js` (manual oleh pemilik).
-- [x] Ganti cover placeholder dengan foto/thumbnail asli. Lima foto dan lima thumbnail video sudah asli; slot ke-6 (`Persiapan Take`) memakai ulang `foto-1` dan dibiarkan begitu.
-- [x] Sesuaikan `title`, `category`, `year`, `description`, dan `alt` 6 foto dengan isinya, termasuk slot ke-6 yang memakai `foto-1`.
+- [x] Ganti cover placeholder dengan foto/thumbnail asli. Lima foto dan lima thumbnail video sudah asli; slot ke-6 (`Persiapan Take`) memakai crop detail `foto-6.jpeg` (Phase 18).
+- [x] Sesuaikan `title`, `category`, `year`, `description`, dan `alt` 6 foto dengan isinya, termasuk slot ke-6 yang memakai crop detail rig kamera.
 
 **Selesai jika:** galeri foto mozaik dan blok video tampil rapi di semua breakpoint, tanpa tautan mati.
 
@@ -284,7 +284,7 @@ Checklist pengerjaan proyek. Kerjakan berurutan dan tandai task setelah benar-be
 
 ## Phase 17 — Sinkronisasi Dokumen & Aset
 
-- [x] Favicon memakai foto profil (`public/profile-hamzah.jpeg`); `public/favicon.svg` dihapus dan dokumen disesuaikan.
+- [x] Favicon memakai foto profil (`public/profile-hamzah.jpeg`); `public/favicon.svg` dihapus dan dokumen disesuaikan. *(digantikan Phase 18: ikon persegi PNG/ICO)*
 - [x] Alt 5 kartu video diisi sesuai thumbnail asli, bukan teks placeholder "Contoh poster ...".
 - [x] Penamaan slot foto ke-6 disamakan menjadi `Persiapan Take` (memakai `foto-1`) di tasks dan README.
 - [x] Token warna `band`/`band-ink` yang tidak terpakai dihapus beserta referensinya di PRD dan design-ui.
@@ -295,11 +295,34 @@ Checklist pengerjaan proyek. Kerjakan berurutan dan tandai task setelah benar-be
 
 ---
 
+## Phase 18 — Audit Perbaikan Menyeluruh
+
+- [x] Ganti favicon JPEG 377 KB dengan ikon persegi 16/32/180/192/512 PNG + `favicon.ico`, `apple-touch-icon`, dan `site.webmanifest`; hapus `public/profile-hamzah.jpeg`.
+- [x] Tambahkan `og-image.jpg` 1200×630, meta Open Graph/Twitter, canonical, `site` di `astro.config.mjs`, dan integrasi `@astrojs/sitemap`.
+- [x] Tambahkan `robots.txt` dinamis yang menunjuk `sitemap-index.xml` dan halaman `404.astro` kustom dengan `noindex`.
+- [x] Hapus dependency `motion`; reveal memakai IntersectionObserver + CSS dan hero tidak lagi disembunyikan sampai JavaScript jalan.
+- [x] Perbaiki animasi `af-lock` agar hanya menganimasikan `opacity`/`translate` (composited), bukan `border-color`.
+- [x] Self-host 12 ikon skill di `public/icons/`; semua label marquee kini berikon dan tidak bergantung pada API Iconify.
+- [x] Ubah hover CTA sekunder Hero/Contact ke `surface`/`link`; hapus teks putih di atas `accent` dark yang gagal kontras AA.
+- [x] Pindahkan panel menu mobile ke dalam landmark `<nav>`, fokuskan heading tujuan setelah tautan diklik, dan tutup menu saat klik di luar.
+- [x] Ganti foto ke-6 duplikat dengan `foto-6.jpeg` (crop detail rig kamera) agar enam karya foto tetap tampil unik.
+- [x] Tambahkan `srcset`/`sizes` pada foto hero (320/472/640/960w).
+- [x] Naikkan target sentuh toggle tema/menu dan tautan nav desktop ke minimal 44px; tambahkan skip link ke `#main`.
+- [x] Rapikan copy: “Behind the Scenes”, titik pada deskripsi Candid, spasi ganda judul video, URL Instagram tanpa parameter share, dan tone About/profile.
+- [x] Perbaiki `@source not "../../docs"` agar CSS dokumentasi tidak ikut di-generate; verifikasi class `max-w-6xl`/`size-40`/`size-48`/`size-64` hilang dari build.
+- [x] Tambahkan override `css-what@^8.1.0` di `pnpm-workspace.yaml`; `pnpm audit --prod` bersih (0 vulnerability).
+- [x] Pertahankan anotasi TypeScript `(name: string)` di `Skills.astro` karena `astro check` tidak mengenali JSDoc pada frontmatter `.astro`.
+- [x] Verifikasi ulang `pnpm build`, `pnpm check`, `pnpm format:check`, respons 360/390/768/1024/1440, menu mobile, tema, dan fokus keyboard.
+
+**Selesai jika:** seluruh temuan audit tertutup, tidak ada regresi build/aksesibilitas/responsive, dan dependency audit bersih.
+
+---
+
 ## Catatan Pengerjaan
 
 - Kerjakan satu phase sampai selesai sebelum lanjut ke phase berikutnya.
 - Jangan membuat semua komponen dalam satu file `index.astro`.
 - Gunakan `.astro` untuk komponen UI statis; JavaScript client-side hanya jika ada interaksi yang memang membutuhkannya.
-- Dependency runtime dibatasi pada Astro, Tailwind CSS, dan `motion`; jangan menambah framework UI atau library runtime lain.
+- Dependency runtime dibatasi pada Astro dan Tailwind CSS; `@astrojs/sitemap` hanya dipakai saat build. Tidak ada framework UI atau library animasi runtime.
 - Tooling development hanya untuk kualitas kode: Prettier + `prettier-plugin-astro`, `@astrojs/check`, dan TypeScript 6. Tooling ini tidak dipakai di kode aplikasi (`src` tetap JavaScript).
 - Isi konten menggunakan data asli. Placeholder hanya untuk tahap pengembangan.

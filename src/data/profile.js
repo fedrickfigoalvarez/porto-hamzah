@@ -6,7 +6,7 @@ export const profile = {
 		'Saya memotret, merekam, dan menyunting cerita—dari potret dan acara hingga video pendek. Fokus saya adalah hasil yang rapi, jujur, dan nyaman dilihat.',
 	// Tagline singkat untuk footer.
 	tagline:
-		'Merangkai cerita lewat lensa dan timeline. Mulai dari potret, dokumentasi acara, sampai short-form video yang bikin audiens berhenti scrolling.',
+		'Merangkai cerita lewat lensa dan garis waktu. Mulai dari potret, dokumentasi acara, sampai video pendek yang membuat audiens berhenti menggulir.',
 	// Lokasi untuk kolom "Berbasis di" pada footer. Kosongkan bila tidak ingin ditampilkan.
 	location: 'Pontianak, Kalimantan Barat, Indonesia',
 };

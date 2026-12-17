@@ -1,76 +1,45 @@
-import { animate, inView } from 'motion';
-
-const root = document.documentElement;
+/**
+ * Reveal saat scroll tanpa library animasi.
+ *
+ * Elemen yang sudah terlihat saat load tidak disentuh, sehingga konten utama
+ * selalu tampil tanpa JavaScript. Elemen di bawah lipatan diberi kelas
+ * `reveal-pending` lalu dianimasikan lewat CSS saat masuk viewport.
+ */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Menandai bahwa animasi dikelola skrip ini, sehingga watchdog di <head>
-// tidak perlu membuka paksaan tampilan.
-root.dataset.revealReady = 'true';
-
-if (!reduceMotion.matches) {
+if (!reduceMotion.matches && 'IntersectionObserver' in window) {
 	const items = [...document.querySelectorAll('[data-reveal]')].filter(
-		(element) => element.dataset.revealed !== 'true',
+		(element) => !element.classList.contains('reveal-pending'),
 	);
 
-	// Elemen yang sudah terlihat saat halaman dibuka dianimasikan langsung,
-	// sisanya menunggu sampai masuk viewport.
-	const viewportHeight = window.innerHeight;
-	const visibleAtLoad = [];
-	const belowFold = [];
+	const pending = items.filter((element) => {
+		const rect = element.getBoundingClientRect();
+		const belowFold = rect.top >= window.innerHeight * 0.9;
+		if (belowFold) element.classList.add('reveal-pending');
+		return belowFold;
+	});
 
-	for (const item of items) {
-		const rect = item.getBoundingClientRect();
-		const isVisible = rect.bottom > 0 && rect.top < viewportHeight * 0.95;
-		(isVisible ? visibleAtLoad : belowFold).push(item);
-	}
+	if (pending.length > 0) {
+		const observer = new IntersectionObserver(
+			(entries, instance) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
 
-	for (const element of items) {
-		element.style.willChange = 'opacity, transform';
-	}
-
-	function reveal(element, delay = 0) {
-		if (element.dataset.revealed === 'true') return;
-
-		// State tersembunyi ditulis inline lebih dulu: atribut `data-revealed`
-		// mematikan selektor CSS, jadi tanpa ini elemen bisa berkedip penuh
-		// sebelum animasi menulis frame pertamanya.
-		element.style.opacity = '0';
-		element.style.transform = 'translateY(16px)';
-		element.dataset.revealed = 'true';
-
-		animate(
-			element,
-			{ opacity: 1, transform: 'translateY(0)' },
-			{
-				duration: 0.5,
-				ease: 'ease-out',
-				delay,
-				onComplete: () => {
-					element.style.willChange = '';
-				},
+					const element = entry.target;
+					instance.unobserve(element);
+					element.classList.add('is-revealed');
+					element.addEventListener(
+						'transitionend',
+						() => {
+							element.classList.remove('reveal-pending', 'is-revealed');
+						},
+						{ once: true },
+					);
+				}
 			},
+			{ threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
 		);
-	}
 
-	if (visibleAtLoad.length > 0) {
-		requestAnimationFrame(() => {
-			visibleAtLoad.forEach((element, index) => {
-				reveal(element, Math.min(index * 0.08, 0.4));
-			});
-		});
-	}
-
-	if (belowFold.length > 0) {
-		let remaining = belowFold.length;
-
-		const stop = inView(
-			belowFold,
-			(element) => {
-				reveal(element);
-				remaining -= 1;
-				if (remaining === 0) stop();
-			},
-			{ amount: 0.2, margin: '0px 0px -10% 0px' },
-		);
+		for (const element of pending) observer.observe(element);
 	}
 }
