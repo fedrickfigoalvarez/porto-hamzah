@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 
 const { project } = Astro.props;
 
@@ -8,16 +8,20 @@ const responsiveProps =
 	project.cover.format === 'svg'
 		? {}
 		: {
-				widths: [400, 640, 960],
-				sizes: '(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 46vw',
+				widths: [320, 400, 640, 960],
+				sizes:
+					'(min-width: 1152px) 352px, (min-width: 1024px) calc(33.333vw - 32px), (min-width: 768px) calc(50vw - 40px), calc(50vw - 26px)',
 			};
 ---
 
 <figure class="group mb-3 break-inside-avoid sm:mb-4">
 	<div class="overflow-hidden rounded-xl bg-surface">
-		<Image
+		<Picture
 			src={project.cover}
 			alt={project.alt}
+			formats={['avif']}
+			fallbackFormat="webp"
+			pictureAttributes={{ class: 'contents' }}
 			loading="lazy"
 			class="h-auto w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
 			{...responsiveProps}
