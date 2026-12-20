@@ -4,6 +4,8 @@ Website portfolio satu halaman untuk **fotografer, videografer, dan editor video
 fokus utama tampilan, karya video ditampilkan sebagai thumbnail yang menautkan ke YouTube atau Google
 Drive. Situs bersifat statis: tanpa backend, database, atau CMS.
 
+Situs live: https://porto-hamzah.vercel.app
+
 ## Stack
 
 | Bagian | Teknologi |
@@ -14,6 +16,7 @@ Drive. Situs bersifat statis: tanpa backend, database, atau CMS.
 | Gambar | Komponen `<Image>` dari `astro:assets` |
 | Animasi | IntersectionObserver + CSS transition (tanpa library animasi) |
 | Konten | Data lokal di `src/data` |
+| SEO | `@astrojs/sitemap`, `robots.txt` dinamis, meta Open Graph/Twitter |
 | Kualitas kode | Prettier (+ `prettier-plugin-astro`) & `astro check` |
 
 ## Menjalankan Proyek
@@ -39,7 +42,7 @@ pnpm format     # rapikan format dengan Prettier
 ## Struktur Proyek
 
 ```text
-astro-note/
+porto-hamzah/
 ├── docs/                       # prd.md, tasks.md, design-ui.md
 ├── public/
 │   ├── favicon.ico             # favicon 32px
@@ -95,6 +98,7 @@ astro-note/
 ├── .prettierrc
 ├── astro.config.mjs
 ├── package.json
+├── pnpm-workspace.yaml
 └── pnpm-lock.yaml
 ```
 
